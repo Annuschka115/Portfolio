@@ -1,6 +1,18 @@
 "use strict";
-//nachfragen bei KI warum use strict
 const grid = document.getElementById("project-grid");
+const skillsBoard = document.getElementById("skills-board");
+const modal = document.getElementById("project-modal");
+const modalGif = document.getElementById("modal-gif");
+const modalPlaceholder = document.getElementById("modal-placeholder");
+const modalPlaceholderPath = document.getElementById("modal-placeholder-path");
+const modalYear = document.getElementById("modal-year");
+const modalTitle = document.getElementById("modal-title");
+const modalDesc = document.getElementById("modal-desc");
+const modalTags = document.getElementById("modal-tags");
+const modalLink = document.getElementById("modal-link");
+const modalClose = document.getElementById("modal-close");
+
+let lastTrigger = null;
 
  let mouseX = -200;
  let mouseY = -200;
@@ -62,7 +74,7 @@ function createProjectCard(project, index) {
 
     const caption = document.createElement("span");
     caption.className = "polaroid-caption";
-    caption.textContent = project.caption || project.title;
+    caption.textContent = project.caption ?? project.title;
     card.appendChild(caption);
 
     card.addEventListener("click", () => openModal(project, card));
@@ -73,57 +85,102 @@ function renderProjects() {
   grid.replaceChildren(...PROJECTS.map(createProjectCard));
 }
 
+function createSkillNote(group, index) {
+  const note = document.createElement("div");
+  note.className = `note note--${group.color || "yellow"}`;
+  note.style.setProperty("--rot", `${rotation(index + 3)}deg`);
 
-// function openModal(project, trigger) {
-//     lastTrigger = trigger;
+  const tape = document.createElement("span");
+  tape.className = "tape tape--pink";
+  note.appendChild(tape);
 
-//     modalYear.textContent = project.year || "";
-//     modalTitle.textContent = project.title;
-//     modalDesc.textContent = project.description || "";
+  const title = document.createElement("h3");
+  title.className = "note__title";
+  title.textContent = group.group;
+  note.appendChild(title);
 
-//     modalTags.replaceChildren(
-//         ...(project.tags || []).map((tag) => {
-//         const li = document.createElement("li");
-//         li.textContent = tag;
-//         return li;
-//     })
-//     );
+  const list = document.createElement("ul");
+  group.items.forEach((item) => {
+    const li = document.createElement("li");
+    const label = document.createElement("span");
+    label.textContent = item.label;
 
-//     if (project.link) {
-//         modalLink.href = project.link;
-//         modalLink.hidden = false;
-//     } else {
-//             modalLink.hidden = true;
-//         }
+    const dots = document.createElement("span");
+    dots.className = "note__dots";
+    dots.setAttribute("role", "img");
+    dots.setAttribute("aria-label", `${item.level} von 5`);
+    for (let i = 1; i <= 5; i++) {
+      const dot = document.createElement("span");
+      dot.textContent = "●";
+      if (i > item.level) dot.className = "off";
+      dots.appendChild(dot);
+    }
 
-  
-//     modalPlaceholder.hidden = true;
-//     modalGif.hidden = false;
-//     modalGif.alt = `Vorschau von ${project.title}`;
-//     modalPlaceholderPath.textContent = project.gif;
-//     modalGif.onerror = () => {
-//         modalGif.hidden = true;
-//         modalPlaceholder.hidden = false;
-//     };
-//     modalGif.src = project.gif;
+    li.append(label, dots);
+    list.appendChild(li);
+  });
+  note.appendChild(list);
+  return note;
+}
 
-//     modal.showModal();
-// }
+function renderSkills() {
+  skillsBoard.replaceChildren(...SKILLS.map(createSkillNote));
+}
 
-// function closeModal() {
-//   modal.close();
-// }
+function openModal(project, trigger) {
+    lastTrigger = trigger;
 
-// modal.addEventListener("close", () => {
-//   /* GIF entladen, damit es im Hintergrund nicht weiterläuft */
-//   modalGif.removeAttribute("src");
-//   if (lastTrigger) lastTrigger.focus();
-// });
+    modalYear.textContent = project.year ?? "";
+    modalTitle.textContent = project.title;
+    modalDesc.textContent = project.description ?? "";
 
-// modalClose.addEventListener("click", closeModal);
+    modalTags.replaceChildren(
+        ...(project.tags ?? []).map((tag) =>{
+            const li = document.createElement("li");
+            li.textContent = tag;
+            return li;
+        })
+    );
 
+    if (project.link){
+        modalLink.href = project.link;
+        modalLink.hidden = false;
+    } else {
+        modalLink.hidden = true;
+    }
 
+    modalPlaceholder.hidden = true ;
+    modalGif.hidden = false;
+    modalGif.alt = `preview of ${project.title}`;
+    modalPlaceholderPath.textContent = project.gif;
+    modalGif.onerror = () => {
+        modalGif.hidden = true;
+        modalPlaceholder.hidden = false;
+    };
+    modalGif.src = project.gif;
+    modal.showModal();
+}
+
+function closeModal(){
+    modal.close();
+}
+
+modal.addEventListener("close", () => {
+  modalGif.removeAttribute("src");
+  if (lastTrigger) lastTrigger.focus();
+});
+
+modalClose.addEventListener("click", closeModal);
+
+modal.addEventListener("click", (event) =>{
+    const card = modal.querySelector(".modal__card").getBoundingClientRect();
+    const outside =
+        event.clientX < card.left || event.clientX > card.right ||
+        event.clientY < card.top || event.clientY > card.bottom;
+    if (outside) closeModal();
+});
 
 
 renderProjects();
+renderSkills();
 document.getElementById("year").textContent = new Date().getFullYear();
