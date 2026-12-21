@@ -55,7 +55,7 @@
   {
     group: "Frontend",
     items: [
-      { label: "HTML" , level: 5 },
+      { label: "HTML" , level: 4 },
       { label: "CSS", level: 4 },
       { label: "JavaScript", level: 3 }
     ]
@@ -63,23 +63,23 @@
   {
     group: "Coding-Languages",
     items: [
-      { label: "GDS", level: 3 },
+      { label: "GD-Script", level: 3 },
       { label: "Python", level: 3 },
-      { label: "C#", level: 4 }
+      { label: "C#", level: 1 }
     ]
   },
   {
     group: "Design",
     items: [
-      { label: "Illustration", level: 4 },
-      { label: "Animation", level: 3 },
-      { label: "3D-Modelling", level: 2 }
+      { label: "Illustration", level: 5 },
+      { label: "Animation", level: 4 },
+      { label: "3D-Modelling", level: 3 }
     ]
   },
   {
     group: "Game-Design",
     items: [
-      { label: "Storytelling", level: 5 },
+      { label: "Storytelling", level: 4 },
       { label: "Creativity", level: 5 },
       { label: "Sound-Design", level: 4 }
     ]

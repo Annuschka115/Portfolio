@@ -277,7 +277,15 @@ body::before {
 
 .section--contact { display: flex; justify-content: center; }
 .paper--contact { text-align: center; transform: rotate(1deg); max-width: 520px; }
-.contact__title { margin: 0 0 .5rem; font-family: var(--font-title); font-size: 2.4rem; }
+.contact__title { 
+  margin: 0 0 .5rem;
+  padding: 1rem;
+  font-family: var(--font-title); 
+  color: var(--color-title); 
+  font-size: 2rem;   
+  z-index: 2;
+  transform: translateZ(0);
+}
 
 .skills-board {
   display: flex;
