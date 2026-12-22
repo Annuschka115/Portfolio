@@ -183,4 +183,3 @@ modal.addEventListener("click", (event) =>{
 
 renderProjects();
 renderSkills();
-document.getElementById("year").textContent = new Date().getFullYear();
