@@ -142,6 +142,7 @@ body::before {
 	align-items: center;
   gap: 10px;
   border: 1px solid rgba(0, 0, 0, 0.11);
+  border-radius: 4px 12px 12px 4px; 
 }
 
 
