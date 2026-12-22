@@ -93,6 +93,55 @@ body::before {
     -webkit-mask-position: center;
     mask-position: center;
 }
+
+
+
+.flipbook {
+    width: 1000px;
+    max-width: 100%;
+    height: 600px;
+    margin: 0 auto 3rem;
+}
+
+.flipbook .hard {
+    background: var(--note-purple) !important;
+    color: #fff;
+    font-family: var(--font-title);
+    font-weight: 400;
+    border: none; 
+}
+
+.flipbook .hard small{
+  font-family: var(--font-dekko);
+	font-style: italic;
+	opacity: 0.7;
+	font-size: 1rem;
+}
+
+.flipbook .page {
+  background: rgb(241, 216, 216);
+  color: var(--color-title);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.11);
+}
+
+.flipbook .page img{
+	width: 75%;
+  max-height: 75%;
+	object-fit: contain;
+	margin: auto;
+}
+
+.flipbook .page small{
+  font-family: car(--font-dekko);
+	font-size: 14px;
+  margin-bottom: 10px;
+}
+
 .paper {
   position: relative;
   background-image: url('assets/Paper_test_web.webp');

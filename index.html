@@ -12,7 +12,8 @@
     <link rel="icon" type="image/x-icon" href="assets/CAT.ico">
     <script src="projects.js"></script> 
     <script src = "script.js" defer></script>
-    
+    <script src="jquery.js"></script> 
+    <script src="turn.js"></script>
 </head>
 
 <body>
@@ -32,60 +33,106 @@
         </div>
     </header>
 
-<main>
-    <section id="projects" class="section">
-        <h2 class="section-title section-title--wide"><span>My Game-projects</span></h2>
-        <p class="section-hint">Click on a picture to see more details</p>
-        <div id="project-grid" class="project-grid"></div>
-    </section>
+    <main>
+        <section id="projects" class="section">
+            <h2 class="section-title section-title--wide"><span>My Game-projects</span></h2>
+            <p class="section-hint">Click on a picture to see more details</p>
+            <div id="project-grid" class="project-grid"></div>
+        </section>
 
-    <section id="skills" class="section">
-      <h2 class="section-title"><span>Skills</span></h2>
-      <div id="skills-board" class="skills-board"></div>
-    </section>  
+        <section id="flipbook" class="section">
+            <h2 class="section-title section-title--wide"><span>Artworks</span></h2>
+
+            <div class="flipbook">
+                <div class="hard">My Artworks<small>yay</small></div>
+                <div class="hard"></div>
+
+                <div class="page">
+                    <small>test</small>
+                </div>
+
+                <div class="page">
+                    <img src="assets/maxwell_bild.jpg" alt="first page"/>
+                    <small>car</small>
+                </div>
+
+                <div class="page">
+                    <img src="assets/maxwell_bild.jpg" alt="first page"/>
+                    <small>car</small>
+                </div>
+
+                <div class="page">
+                    <img src="assets/maxwell_bild.jpg" alt="first page"/>
+                    <small>car</small>
+                </div>
+
+                <div class="hard"></div>
+                <div class="hard">"fih"</div>
+            </div>
+
+            <script src="jquery.js"></script> 
+            <script src="turn.js"></script>
+            <script>
+                $(document).ready(function() {
+                    $(".flipbook").turn({
+                        width: 1000,
+                        height: 600,
+                        autoCenter: true
+                    });
+                });
+            </script>
+
+        </section>
+
     
-    <section id="kontakt" class="section section--contact">
-      <div class="paper paper--contact">
-        <span class="tape tape--pink"></span>
-        <h2 class="contact__title"> Lets get in touch!</h2>
-        <p>
-          <a href="mailto:du@beispiel.de">du@beispiel.de</a> ·
-          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> ·
-          <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-        </p>
-      </div>
-    </section>
+        <section id="skills" class="section">
+        <h2 class="section-title"><span>Skills</span></h2>
+        <div id="skills-board" class="skills-board"></div>
+        </section>  
+        
+
+        <section id="kontakt" class="section section--contact">
+        <div class="paper paper--contact">
+            <span class="tape tape--pink"></span>
+            <h2 class="contact__title"> Lets get in touch!</h2>
+            <p>
+            <a href="mailto:du@beispiel.de">du@beispiel.de</a> ·
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> ·
+            <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+            </p>
+        </div>
+        </section>
    
 
-    <dialog id="project-modal" class="modal" aria-labelledby="modal-title">
-        <article class="modal__card">
-            <span class="tape tape--blue"></span>
-            <button class="modal__close" id="modal-close" aria-label="Schließen">✕</button>
+        <dialog id="project-modal" class="modal" aria-labelledby="modal-title">
+            <article class="modal__card">
+                <span class="tape tape--blue"></span>
+                <button class="modal__close" id="modal-close" aria-label="Schließen">✕</button>
 
-        <figure class="modal__media">
-            <img id="modal-gif" alt="">
-            <div id="modal-placeholder" class="placeholder" hidden>
-                <span>GIF hier einfügen</span>
-                <small id="modal-placeholder-path"></small>
+            <figure class="modal__media">
+                <img id="modal-gif" alt="">
+                <div id="modal-placeholder" class="placeholder" hidden>
+                    <span>GIF hier einfügen</span>
+                    <small id="modal-placeholder-path"></small>
+                </div>
+            </figure>
+
+            <div class="modal__body">
+                <p class="modal__year" id="modal-year"></p>
+                <h3 class="modal__title" id="modal-title"></h3>
+                <p class="modal__desc" id="modal-desc"></p>
+                <ul class="modal__tags" id="modal-tags"></ul>
+                <a class="modal__link" id="modal-link" target="_blank" rel="noopener" hidden>Zum Projekt →</a>
             </div>
-        </figure>
+            </article>
+        </dialog>
 
-        <div class="modal__body">
-            <p class="modal__year" id="modal-year"></p>
-            <h3 class="modal__title" id="modal-title"></h3>
-            <p class="modal__desc" id="modal-desc"></p>
-            <ul class="modal__tags" id="modal-tags"></ul>
-            <a class="modal__link" id="modal-link" target="_blank" rel="noopener" hidden>Zum Projekt →</a>
+        <div class="maxwell">
+            <img src ="assets/maxwell_bild.jpg"  width = "200px" height = "200px"
+             onmouseover="this.src='assets/maxwell_GIF.gif'" 
+             onmouseout="this.src='assets/maxwell_bild.jpg'" 
+             alt = "maxwell yay">
         </div>
-        </article>
-    </dialog>
-
-    <div class="maxwell">
-        <img src ="assets/maxwell_bild.jpg"  width = "200px" height = "200px"
-            onmouseover="this.src='assets/maxwell_GIF.gif'" 
-            onmouseout="this.src='assets/maxwell_bild.jpg'" 
-            alt = "maxwell yay">
-    </div>
 
 </main>
 
