@@ -95,69 +95,91 @@ body::before {
 }
 
 
-
 .flipbook {
-    width: 800px;
-    height: 500px;
-    margin: 0 auto 3rem;
+  width: 800px;
+  height: 500px;
+  margin: 0 auto 3rem;
 }
 
-.flipbook .cover-front {
-  background-image: url('assets/test-cover-front.webp') !important;
-  background-size: 100% 100% !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  border-radius: 4px 12px 12px 4px; 
-  box-shadow: inset 14px 0 22px rgba(0, 0, 0, 0.35);
+/* 1. Nur Hardcover-Wrapper auf volle Größe + sauberer Rand (damit Innenseiten normal blättern!) */
+.flipbook .page-wrapper:has(.hard) {
+  border-radius: 4px 12px 12px 4px !important;
+  /*overflow: hidden !important; */
 }
 
-.flipbook .cover-inside {
-  background: var(--color-title) !important;
-}
-
-.flipbook .cover-back {
-  background-image: url('assets/test-cover-back.webp') !important;
-  background-size: 100% 100% !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  border-radius: 4px 12px 12px 4px; 
-  box-shadow: inset 14px 0 22px rgba(0, 0, 0, 0.35);
-}
-
-
-
-.flipbook .hard small{
-  font-family: var(--font-dekko);
-	font-style: italic;
-	opacity: 0.7;
-	font-size: 1rem;
+.flipbook .page-wrapper:has(.hard) > div {
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .flipbook .page {
   background: rgb(241, 216, 216);
   color: var(--color-title);
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 10px;
   border: 1px solid rgba(0, 0, 0, 0.11);
-  border-radius: 4px 12px 12px 4px; 
+  border-radius: 4px 12px 12px 4px;
+  box-sizing: border-box;
 }
 
 
-.flipbook .page img{
-	width: 75%;
+.flipbook .hard {
+  border: none !important;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  transform: translate(0);
+}
+
+.flipbook .cover-front {
+  background-color: #483d8a !important; /* Verhindert Durchscheinen an den Bildrändern */
+  background-image: url('assets/test-cover-front.webp') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  border-radius: 4px 12px 12px 4px !important;
+  box-shadow: inset 14px 0 22px rgba(34, 23, 39, 0.35), 0 0 0 2px #483d8a;
+}
+
+.flipbook .cover-inside {
+  background: var(--color-title) !important;
+  border-radius: 12px 4px 4px 12px !important; 
+}
+
+.flipbook .cover-back {
+  background-color: #483d8a !important;
+  background-image: url('assets/test-cover-back.webp') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  border-radius: 12px 4px 4px 12px !important;
+  box-shadow: inset -14px 0 22px rgba(34, 23, 39, 0.35), 0 0 0 2px #483d8a;
+}
+
+.flipbook .hard small {
+  font-family: var(--font-dekko);
+  font-style: italic;
+  opacity: 0.7;
+  font-size: 1rem;
+}
+
+.flipbook .page img {
+  width: 75%;
   max-height: 75%;
-	object-fit: contain;
-	margin: auto;
+  object-fit: contain;
+  margin: auto;
 }
 
-.flipbook .page small{
-  font-family: car(--font-dekko);
-	font-size: 14px;
+.flipbook .page small {
+  font-family: var(--font-dekko); 
+  font-size: 14px;
   margin-bottom: 10px;
 }
+
+
+
 
 .paper {
   position: relative;
