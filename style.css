@@ -134,13 +134,13 @@ body::before {
 }
 
 .flipbook .cover-front {
-  background-color: #483d8a !important; /* Verhindert Durchscheinen an den Bildrändern */
+  background-color: #312769 !important; 
   background-image: url('assets/cover_final.webp') !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
   border-radius: 4px 12px 12px 4px !important;
-  box-shadow: inset 14px 0 22px rgba(34, 23, 39, 0.35), 0 0 0 2px #483d8a;
+  box-shadow: inset 14px 0 22px rgba(34, 23, 39, 0.35), 0 0 0 2px #312769;
 }
 
 .flipbook .cover-inside {
@@ -149,13 +149,13 @@ body::before {
 }
 
 .flipbook .cover-back {
-  background-color: #483d8a !important;
+  background-color: #312769 !important;
   background-image: url('assets/cover_final_back.webp') !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
   border-radius: 12px 4px 4px 12px !important;
-  box-shadow: inset -14px 0 22px rgba(34, 23, 39, 0.35), 0 0 0 2px #483d8a;
+  box-shadow: inset -14px 0 22px rgba(34, 23, 39, 0.35), 0 0 0 2px #312769;
 }
 
 .flipbook .hard small {
