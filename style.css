@@ -135,7 +135,7 @@ body::before {
 
 .flipbook .cover-front {
   background-color: #483d8a !important; /* Verhindert Durchscheinen an den Bildrändern */
-  background-image: url('assets/test-cover-front.webp') !important;
+  background-image: url('assets/cover_final.webp') !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -150,7 +150,7 @@ body::before {
 
 .flipbook .cover-back {
   background-color: #483d8a !important;
-  background-image: url('assets/test-cover-back.webp') !important;
+  background-image: url('assets/cover_final_back.webp') !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
