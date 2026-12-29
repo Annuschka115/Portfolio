@@ -47,30 +47,56 @@ animateLight();
 const rotation = (i) => ((i * 37) % 9 - 4) * 0.9;
 
 function createProjectCard(project, index) {
-    const card= document.createElement("button");
+    const card = document.createElement("button");
     card.type = "button";
-    card.className ="polaroid";
-    card.style.setProperty("--rot",`${rotation(index)}deg`);
-    card.setAttribute("aria-label", `${project.title} Details und Vorschau öffnen`)
+    card.className = "polaroid";
+    card.style.setProperty("--rot", `${rotation(index)}deg`);
+    card.setAttribute("aria-label", `${project.title} Details und Vorschau öffnen`);
 
     const tape = document.createElement("span");
     tape.className = `tape tape--${project.tape || "pink"}`;
     card.appendChild(tape);
 
-    const src = project.thumb || project.gif ;
+    const mediaWrapper = document.createElement("div");
+    mediaWrapper.className = "polaroid-media";
+
+    const staticSrc = project.thumb || project.gif;
     const img = document.createElement("img");
     img.className = "polaroid-img";
     img.alt = "";
-    img.loading ="lazy" ;
-    img.src = src;
+    img.loading = "lazy";
+    img.src = staticSrc;
 
     img.addEventListener("error", () => {
         const ph = document.createElement("div");
         ph.className = "polaroid-placeholder";
         ph.textContent = "Foto folgt";
-        img.replaceWith(ph);
+        mediaWrapper.replaceWith(ph);
     });
-    card.appendChild(img);
+    mediaWrapper.appendChild(img);
+
+    // NEU: <video> statt <img> für MP4
+    if (project.gif && project.thumb) {
+        const video = document.createElement("video");
+        video.className = "polaroid-img polaroid-gif"; // Behält dein bestehendes CSS!
+        video.src = project.gif; // Kann weiterhin dein Pfad zur .mp4 sein
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = "none"; // Lädt erst beim Hovern!
+        mediaWrapper.appendChild(video);
+
+        // Video beim Hovern starten und beim Verlassen zurücksetzen
+        card.addEventListener("mouseenter", () => {
+            video.play().catch(() => {}); // catch verhindert Konsolenfehler bei schnellem Drüberfahren
+        });
+        card.addEventListener("mouseleave", () => {
+            video.pause();
+            video.currentTime = 0;
+        });
+    }
+
+    card.appendChild(mediaWrapper);
 
     const caption = document.createElement("span");
     caption.className = "polaroid-caption";
@@ -79,11 +105,14 @@ function createProjectCard(project, index) {
 
     card.addEventListener("click", () => openModal(project, card));
     return card;
-}    
+}
 
 function renderProjects() {
-  grid.replaceChildren(...PROJECTS.map(createProjectCard));
+    grid.replaceChildren(...PROJECTS.map(createProjectCard));
+    // Die alte new Image() Preload-Schleife fällt komplett weg!
 }
+
+  
 
 function createSkillNote(group, index) {
   const note = document.createElement("div");
@@ -149,9 +178,8 @@ function openModal(project, trigger) {
         modalLink.hidden = true;
     }
 
-    modalPlaceholder.hidden = true ;
+    modalPlaceholder.hidden = true;
     modalGif.hidden = false;
-    modalGif.alt = `preview of ${project.title}`;
     modalPlaceholderPath.textContent = project.gif;
     modalGif.onerror = () => {
         modalGif.hidden = true;
@@ -161,14 +189,18 @@ function openModal(project, trigger) {
     modal.showModal();
 }
 
-function closeModal(){
+function closeModal() {
     modal.close();
 }
 
+// Beim Schließen sauber pausieren und Quelle entfernen
 modal.addEventListener("close", () => {
+  modalGif.pause();
   modalGif.removeAttribute("src");
+  modalGif.load();
   if (lastTrigger) lastTrigger.focus();
 });
+
 
 modalClose.addEventListener("click", closeModal);
 

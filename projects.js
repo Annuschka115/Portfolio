@@ -1,8 +1,65 @@
  const PROJECTS = [
     {
-        title: "project 1",
-        year: "2024",
-        caption: "Title of Project",
+        title: "Electryca",
+        year: "2025",
+        caption: "Entry Project",
+        thumb: "assets/anne-profile.webp",
+        gif: "assets/maxwell_GIF.gif",
+        description:
+        `First group project at HFU, with only a brief intro in using unreal engine we were assigned to make a game within 4 weeks.
+        Team: [Benjamin Kiechle, Anne Ploch, Maurice Strübe, Carolina Vallejo]
+        \nThis is a horror first-person puzzle game, where you have to solve riddles and make your way out of the labratory you woke up in...
+        \nMy Parts:
+        - Concept
+        - Assets placement
+        - Menu screen
+          `,
+        tags: ["Unreal Engine", "Horror", "Puzzle", "First-Person", "3D"],
+    },
+    {
+        title: "Title of Project",
+        year: "2025",
+        caption: "Spatial Sound Project",
+        thumb: "assets/anne-profile.webp",
+        gif: "assets/maxwell_GIF.gif",
+        description:
+        "information",
+        tags: ["Unreal Engine"],
+    },
+    {
+        title: "Rudowizard",
+        year: "2025",
+        caption: "3D-Wizard",
+        thumb: "assets/anne-profile.webp",
+        gif: "assets/maxwell_GIF.gif",
+        description:
+        `Part of the Visual module at my university, creation of a character.
+        From Start to finish my character "Rudowizard" an old cranky wizard which is cursed to be a snake (under his robe)
+        Concept arts, clay-model, 3D-model`,
+        tags: ["traditional art", "blender", "clay", "Character Design"],
+    },
+    {
+        title: "Zwielicht der Hieroglyphen",
+        year: "2025",
+        caption: "Physical Game",
+        thumb: "assets/projects/4/cover.webp",
+        gif: "assets/projects/4/Zwielicht.mp4",
+        description:
+        `Physical board game project.
+        We created a board game in 2 weeks from scratch; Concept, art, mechanics, packaging and props. 
+        Team: [ Benjamin Kiechle, Carolina Vallejo, Anne Ploch, David Zinnatullin]
+         \nMy parts:
+         - Design of the game-cards
+         - Design Cover and title
+         - Balancing
+         - Game Design/mechanics
+         - 3D-printing figures`,
+        tags: ["board-game", "group project", "1v1", "puzzle"],
+    },
+    {
+        title: "Title of Project",
+        year: "2026",
+        caption: "Horror Game",
         thumb: "assets/anne-profile.webp",
         gif: "assets/maxwell_GIF.gif",
         description:
@@ -10,45 +67,35 @@
         tags: ["HTML"],
     },
     {
-        title: "project 2",
-        year: "2024",
-        caption: "Title of Project",
-        thumb: "assets/anne-profile.webp",
+        title: "Phantom of the Opera",
+        year: "2026",
+        caption: "GameJam 2026",
+        thumb: "assets/projects/6/phantoms_thumb.webp",
         gif: "assets/maxwell_GIF.gif",
         description:
         "information",
-        tags: ["HTML"],
+        tags: ["Global GameJam", "2D", "Horror", "Action", "Adventure", "Top-Down"],
     },
     {
-        title: "project 3",
-        year: "2024",
-        caption: "Title of Project",
+        title: "Title of Project",
+        year: "2026",
+        caption: "Animations",
         thumb: "assets/anne-profile.webp",
         gif: "assets/maxwell_GIF.gif",
         description:
         "information",
-        tags: ["HTML"],
+        tags: ["Krita", "Concept", "Animation"],
     },
     {
-        title: "project 4",
-        year: "2024",
-        caption: "Title of Project",
+        title: "Title of Project",
+        year: "2026",
+        caption: "Dungeon Game",
         thumb: "assets/anne-profile.webp",
         gif: "assets/maxwell_GIF.gif",
         description:
         "information",
-        tags: ["HTML"],
-    },
-        {
-        title: "project 5",
-        year: "2024",
-        caption: "Title of Project",
-        thumb: "assets/anne-profile.webp",
-        gif: "assets/maxwell_GIF.gif",
-        description:
-        "information",
-        tags: ["HTML"],
-    },
+        tags: ["C#", "Godot-Engine"],
+    },    
  ];
 
  const SKILLS = [

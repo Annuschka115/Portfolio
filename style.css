@@ -94,6 +94,10 @@ body::before {
     mask-position: center;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 
 .flipbook {
   width: 800px;
@@ -209,7 +213,7 @@ body::before {
 .hero {
   display: flex;
   justify-content: center;
-  padding: 4rem 1rem 2rem;
+  padding: 4rem 1rem 10rem;
 }
 
 .hero-profile{
@@ -320,7 +324,7 @@ body::before {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 2.5rem 2rem;
-  padding: 1rem;
+  padding: 1rem ;
 }
 .polaroid {
   position: relative;
@@ -351,6 +355,31 @@ body::before {
   object-fit: cover;
   background: var(--note-yellow);
 }
+
+/* NEU: Wrapper und sanfter Crossfade für das GIF */
+.polaroid-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.polaroid-gif {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.polaroid:hover .polaroid-gif,
+.polaroid:focus-visible .polaroid-gif {
+  opacity: 1;
+}
+
+
 .polaroid-placeholder {
   display: grid;
   place-items: center;
@@ -363,7 +392,7 @@ body::before {
 .polaroid-caption { display: block; margin-top: .6rem; font-family: var(--font-title); font-size: 1.7rem; line-height: 1.1; color: var(--color-title); }
 .polaroid .tape { width: 90px; }
 
-.section--contact { display: flex; justify-content: center; }
+.section--contact { display: flex; justify-content: center; padding: 10rem 0; }
 .paper--contact { text-align: center; transform: rotate(1deg); max-width: 520px; }
 .contact__title { 
   margin: 0 0 .5rem;
@@ -436,13 +465,20 @@ body::before {
 .modal__close:hover { transform: scale(1.1) rotate(8deg); }
 
 .modal__media { margin: 0 0 1rem; background: #fff; padding: .6rem; box-shadow: 0 3px 8px rgba(0, 0, 0, .25); transform: rotate(-.8deg); }
-.modal__media img { display: block; width: 100%; height: auto; max-height: 55vh; object-fit: contain; background: #111; }
+.modal__media video {   
+  display: block; 
+  width: 100%; 
+  height: auto; 
+  max-height: 55vh; 
+  object-fit: contain; 
+  background: #111;  
+}
 
 .placeholder { display: grid; place-items: center; gap: .3rem; min-height: 260px; background: var(--note-yellow); font-family: var(--font-type); text-align: center; padding: 1rem; }
 
 .modal__year  { margin: 0; font-family: var(--font-type); font-size: .9rem; opacity: .7; }
 .modal__title { margin: 0 0 .4rem; font-family: var(--font-title); font-size: 2.6rem; line-height: 1; color: var(--accent); }
-.modal__desc  { margin: 0 0 1rem; }
+.modal__desc  { margin: 0 0 1rem; white-space: pre-line; }
 
 .modal__tags { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; }
 .modal__tags li { background: var(--note-blue); padding: .1rem .7rem; font-family: var(--font-type); font-size: .85rem; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
