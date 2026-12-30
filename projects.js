@@ -30,7 +30,7 @@
         title: "Rudowizard",
         year: "2025",
         caption: "3D-Wizard",
-        thumb: "assets/anne-profile.webp",
+        thumb: "assets/projects/3/Rudowizard.webp",
         gif: "assets/maxwell_GIF.gif",
         description:
         `Part of the Visual module at my university, creation of a character.
